@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Timesheet Automation</title><link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero"><div class="eyebrow">WORKFLOW AUTOMATION</div><h1>Timesheet Automation</h1><p>Enter daily hours, validate your entries, and submit them to your Google Form.</p></header>
+    <section class="panel">
+      <div class="section-heading"><span class="step">01</span><div><h2>Timesheet details</h2><p>Choose the month and provide your Google Form link.</p></div></div>
+      <div class="settings-grid"><label>Month and year<input id="month" value="November 2026" placeholder="November 2026"></label><label class="url-field">Google Form URL<input id="formUrl" type="url" placeholder="https://docs.google.com/forms/..." autocomplete="url"></label></div>
+    </section>
+    <section class="panel input-panel">
+      <div class="section-heading"><span class="step">02</span><div><h2>Daily hours</h2><p>Choose manual entry or upload a spreadsheet. Dates not provided are skipped; Sundays are not accepted.</p></div></div>
+      <div class="source-tabs"><label><input type="radio" name="source" value="manual" checked><span>Manual entry</span></label><label><input type="radio" name="source" value="file"><span>Excel / CSV upload</span></label></div>
+      <div id="manualSource"><div class="table-wrap"><table class="entry-table"><thead id="entryHead"></thead><tbody id="entryBody"></tbody></table></div><div class="row-actions"><button class="btn secondary" id="addRow">＋ Add date row</button><button class="btn text-btn" id="clearRows">Clear rows</button></div><p class="hint">Hours can be decimal (1.5) or H:MM (1:30). Leave a row completely blank to ignore it.</p></div>
+      <div id="fileSource" class="upload-box hidden"><div class="upload-icon">⇧</div><div><strong>Upload your timesheet</strong><p>Supported formats: .xlsx, .xlsm, .csv</p></div><label class="btn secondary upload-button">Choose file<input type="file" id="fileInput" accept=".xlsx,.xlsm,.csv"></label><span id="fileName" class="file-name">No file selected</span><a class="template-link" href="/api/template">Download Excel template</a></div>
+    </section>
+    <div class="toolbar"><button class="btn primary" id="previewBtn">Validate &amp; Preview</button><button class="btn success" id="startBtn" disabled>Start auto-submit</button><button class="btn secondary" id="resetBtn">Clear</button><span id="validationMessage" role="status"></span></div>
+    <section class="panel preview-panel"><div class="section-heading"><span class="step">03</span><div><h2>Validated preview</h2><p id="previewMeta">Your validated entries will appear here.</p></div></div><div class="table-wrap"><table class="preview-table"><thead id="previewHead"></thead><tbody id="previewBody"><tr><td class="empty-state" colspan="12">No preview yet. Validate your entries to continue.</td></tr></tbody></table></div></section>
+    <section class="panel status-panel"><div class="section-heading"><span class="step">04</span><div><h2>Automation status</h2><p>Track submission progress below.</p></div></div><div class="status-line"><span id="statusDot" class="status-dot"></span><span id="statusText">Waiting for validated entries.</span><strong id="progressLabel">0%</strong></div><div class="progress-track"><div id="progressBar"></div></div><p class="small-note">The app submits each response automatically, waits 2 seconds, opens “Submit another response”, and continues with the next date. Google Forms sign-in, required fields, and CAPTCHA restrictions are not bypassed.</p></section>
+    <footer>Timesheet Automation · Review your data carefully before starting.</footer>
+  </main><script src="/static/app.js"></script>
+</body></html>

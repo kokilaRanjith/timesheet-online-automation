@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: timesheet-automation
+    runtime: docker
+    plan: free
+    healthCheckPath: /
